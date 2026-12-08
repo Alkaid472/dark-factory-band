@@ -1,0 +1,64 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "kilo": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Kilo Gateway (free)",
+      "options": {
+        "baseURL": "https://ai-gateway.kilo.ai/api/v1",
+        "apiKey": "anonymous",
+        "timeout": 300000
+      },
+      "models": {
+        "nvidia/nemotron-3.5-lightning:free": {
+          "name": "Nemotron 3.5 Lightning (free)"
+        },
+        "google/gemma-4-31b-it:free": {
+          "name": "Gemma 4 31B (free)"
+        },
+        "nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "name": "Nemotron 3 Ultra (free)"
+        },
+        "kilo-auto/free": {
+          "name": "Kilo auto free"
+        }
+      }
+    }
+  },
+  "model": "kilo/nvidia/nemotron-3.5-lightning:free",
+  "autoupdate": false,
+  "small_model": "kilo/nvidia/nemotron-3.5-lightning:free",
+  "permission": {
+    "external_directory": "deny",
+    "task": "deny",
+    "question": "deny",
+    "webfetch": "deny",
+    "edit": {
+      "*": "deny",
+      "REVIEW.md": "allow",
+      "PLAN.md": "allow"
+    },
+    "bash": {
+      "*": "deny",
+      "ls*": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "grep *": "allow",
+      "find *": "allow",
+      "wc *": "allow",
+      "git status*": "allow",
+      "git log*": "allow",
+      "git diff*": "allow",
+      "band *": "allow",
+      "*>*": "deny",
+      "*tee *": "deny",
+      "python3 -m unittest*": "allow",
+      "python3 -m pytest*": "allow",
+      "npm test*": "allow",
+      "make test*": "allow",
+      "timeout *": "allow",
+      "curl *": "allow"
+    }
+  }
+}
